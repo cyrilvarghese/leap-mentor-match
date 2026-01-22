@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { QUERY_PARSER_PROMPT } from "./prompts/queryParserPrompt";
 
 export interface ParsedQuery {
@@ -7,19 +7,43 @@ export interface ParsedQuery {
   country: string;
 }
 
-// Initialize the Google Generative AI client
-const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY || "");
-
 export async function parseSearchQuery(query: string): Promise<ParsedQuery> {
+  console.log("🔍 Starting query parsing...");
+  console.log("  Query:", query);
+
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+    console.log("🔑 Query Parser - API Key check:");
+    console.log("  Key present:", !!apiKey);
+    console.log("  Key length:", apiKey?.length || 0);
+
+    if (!apiKey) {
+      console.warn("⚠️ No API key found, using fallback parser");
+      return fallbackParse(query);
+    }
+
+    const ai = new GoogleGenAI({ apiKey });
+    console.log("✅ Query Parser - GoogleGenAI initialized");
 
     // Use prompt from file and replace placeholder
-    const prompt = QUERY_PARSER_PROMPT.replace("{{QUERY}}", query);
+    const promptText = QUERY_PARSER_PROMPT.replace("{{QUERY}}", query);
+    console.log("📝 Prompt prepared, calling API...");
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const response = await ai.models.generateContent({
+      model: "gemini-2.0-flash-exp",
+      contents: promptText,
+    });
+
+    console.log("✅ API response received");
+    console.log("Response:", response);
+
+    const text = response.text || "";
+
+    if (!text) {
+      throw new Error("Empty response from API");
+    }
+
+    console.log("Raw text:", text);
 
     // Remove markdown code blocks if present
     const jsonText = text
@@ -29,7 +53,7 @@ export async function parseSearchQuery(query: string): Promise<ParsedQuery> {
 
     const parsed = JSON.parse(jsonText);
 
-    const result = {
+    const parsedResult = {
       degree: parsed.degree || "MS",
       specialization: parsed.specialization || "Technology",
       country: parsed.country || "USA",
@@ -37,9 +61,9 @@ export async function parseSearchQuery(query: string): Promise<ParsedQuery> {
 
     console.log("🤖 LLM Query Parser Output:");
     console.log("  Input Query:", query);
-    console.log("  Parsed Result:", result);
+    console.log("  Parsed Result:", parsedResult);
 
-    return result;
+    return parsedResult;
   } catch (error) {
     console.error("❌ LLM parsing failed, using fallback:", error);
     // Fallback to regex-based parsing

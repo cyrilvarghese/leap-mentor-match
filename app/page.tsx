@@ -22,6 +22,8 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cities } from "@/lib/data/cities";
 import { fetchMentorsWithRealProfiles, type Mentor } from "@/lib/data/mentors";
+import { getStudentByLinkedIn, type Student } from "@/lib/data/students";
+import { SimpleEmailModal } from "@/components/SimpleEmailModal";
 import { MapPin, Loader2 } from "lucide-react";
 
 export default function Home() {
@@ -31,6 +33,9 @@ export default function Home() {
   const [showResults, setShowResults] = useState(false);
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentStudent, setCurrentStudent] = useState<Student | null>(null);
+  const [selectedMentor, setSelectedMentor] = useState<Mentor | null>(null);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
 
   // Validation
   const isSearchQueryValid = searchQuery.trim().length >= 10;
@@ -56,6 +61,29 @@ export default function Home() {
     // Fetch mentor results with real profiles using intelligent matching
     setIsLoading(true);
     try {
+      // Get or create student profile
+      const student = getStudentByLinkedIn(linkedinUrl) || {
+        id: 'temp',
+        linkedinUrl,
+        name: 'Student',
+        currentCity: selectedCity,
+        targetCourse: {
+          degree: 'MS',
+          specialization: searchQuery,
+          targetCountries: [],
+        },
+        background: {
+          undergradDegree: '',
+          undergradSpecialization: '',
+          currentRole: '',
+          industry: '',
+          yearsOfExperience: 0,
+          skills: [],
+          targetCareer: '',
+        },
+      };
+      setCurrentStudent(student);
+
       const fetchedMentors = await fetchMentorsWithRealProfiles(
         searchQuery,
         linkedinUrl,
@@ -292,8 +320,15 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* View Profile Button */}
-                      <Button className="w-full mt-2" variant="default">
+                      {/* Connect Button */}
+                      <Button
+                        className="w-full mt-2"
+                        variant="default"
+                        onClick={() => {
+                          setSelectedMentor(mentor);
+                          setIsEmailModalOpen(true);
+                        }}
+                      >
                         Connect with {mentor.name.split(" ")[0]}
                       </Button>
                     </div>
@@ -302,6 +337,18 @@ export default function Home() {
               ))}
             </div>
           </div>
+        )}
+
+        {/* Email Modal */}
+        {selectedMentor && currentStudent && (
+          <SimpleEmailModal
+            open={isEmailModalOpen}
+            onOpenChange={setIsEmailModalOpen}
+            mentorName={selectedMentor.name}
+            mentorRole={selectedMentor.currentRole}
+            mentorCompany={selectedMentor.currentCompany}
+            studentName={currentStudent.name}
+          />
         )}
       </div>
     </main>
