@@ -20,11 +20,16 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { cities } from "@/lib/data/cities";
 import { fetchMentorsWithRealProfiles, type Mentor } from "@/lib/data/mentors";
 import { getStudentByLinkedIn, type Student } from "@/lib/data/students";
 import { SimpleEmailModal } from "@/components/SimpleEmailModal";
-import { MapPin, Loader2, Check } from "lucide-react";
+import { MapPin, Loader2, Check, Info, GraduationCap, Globe, Building2, Code } from "lucide-react";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("MS in data science germany");
@@ -266,10 +271,120 @@ export default function Home() {
                           <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
                             {mentor.badge}
                           </Badge>
-                          {mentor.matchScore !== undefined && (
-                            <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold">
-                              {mentor.matchScore}% Match
-                            </Badge>
+                          {mentor.matchScore !== undefined && mentor.matchBreakdown && (
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold cursor-help hover:bg-blue-50">
+                                  {mentor.matchScore}% Match
+                                  <Info className="w-3 h-3 ml-1" />
+                                </Badge>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-72 p-4">
+                                <div className="space-y-4">
+                                  <div className="flex items-center gap-2 pb-2 border-b border-slate-200">
+                                    <Info className="w-4 h-4 text-slate-500" />
+                                    <h4 className="font-semibold text-sm text-slate-700">Match Breakdown</h4>
+                                  </div>
+
+                                  <div className="space-y-3">
+                                    {/* Course Match */}
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <div className="flex items-center gap-2">
+                                          <GraduationCap className="w-3.5 h-3.5 text-slate-400" />
+                                          <span className="text-slate-600">Course Match</span>
+                                        </div>
+                                        <span className="font-medium text-slate-700">{mentor.matchBreakdown.courseMatch}/40</span>
+                                      </div>
+                                      <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                        <div
+                                          className="bg-gradient-to-r from-blue-500 to-blue-600 h-1.5 rounded-full transition-all"
+                                          style={{ width: `${(mentor.matchBreakdown.courseMatch / 40) * 100}%` }}
+                                        />
+                                      </div>
+                                    </div>
+
+                                    {/* Country Match */}
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <div className="flex items-center gap-2">
+                                          <Globe className="w-3.5 h-3.5 text-slate-400" />
+                                          <span className="text-slate-600">Country Match</span>
+                                        </div>
+                                        <span className="font-medium text-slate-700">{mentor.matchBreakdown.countryMatch}/20</span>
+                                      </div>
+                                      <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                        <div
+                                          className="bg-gradient-to-r from-blue-400 to-blue-500 h-1.5 rounded-full transition-all"
+                                          style={{ width: `${(mentor.matchBreakdown.countryMatch / 20) * 100}%` }}
+                                        />
+                                      </div>
+                                    </div>
+
+                                    {/* City Match */}
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <div className="flex items-center gap-2">
+                                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                                          <span className="text-slate-600">City Match</span>
+                                        </div>
+                                        <span className="font-medium text-slate-700">{mentor.matchBreakdown.cityMatch}/15</span>
+                                      </div>
+                                      <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                        <div
+                                          className="bg-gradient-to-r from-blue-300 to-blue-400 h-1.5 rounded-full transition-all"
+                                          style={{ width: `${(mentor.matchBreakdown.cityMatch / 15) * 100}%` }}
+                                        />
+                                      </div>
+                                    </div>
+
+                                    {/* Skills Overlap */}
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <div className="flex items-center gap-2">
+                                          <Code className="w-3.5 h-3.5 text-slate-400" />
+                                          <span className="text-slate-600">Skills Overlap</span>
+                                        </div>
+                                        <span className="font-medium text-slate-700">{mentor.matchBreakdown.skillsMatch}/15</span>
+                                      </div>
+                                      <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                        <div
+                                          className="bg-gradient-to-r from-blue-400 to-blue-500 h-1.5 rounded-full transition-all"
+                                          style={{ width: `${(mentor.matchBreakdown.skillsMatch / 15) * 100}%` }}
+                                        />
+                                      </div>
+                                    </div>
+
+                                    {/* Industry Match */}
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <div className="flex items-center gap-2">
+                                          <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                                          <span className="text-slate-600">Industry Match</span>
+                                        </div>
+                                        <span className="font-medium text-slate-700">{mentor.matchBreakdown.industryMatch}/10</span>
+                                      </div>
+                                      <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                        <div
+                                          className="bg-gradient-to-r from-blue-300 to-blue-400 h-1.5 rounded-full transition-all"
+                                          style={{ width: `${(mentor.matchBreakdown.industryMatch / 10) * 100}%` }}
+                                        />
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Total Score */}
+                                  <div className="pt-3 border-t border-slate-200">
+                                    <div className="flex justify-between items-center">
+                                      <span className="text-sm font-semibold text-slate-700">Total Match</span>
+                                      <span className="text-xl font-bold text-blue-600">
+                                        {mentor.matchScore}%
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </PopoverContent>
+                            </Popover>
                           )}
                           {mentor.preStudyBackground.city.toLowerCase() === selectedCity.toLowerCase() && (
                             <Badge variant="outline" className="border-green-500 bg-green-50 text-green-700 font-semibold">
