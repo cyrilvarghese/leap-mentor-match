@@ -320,6 +320,16 @@ export default function Home() {
                         </div>
                       </div>
 
+                      {/* Languages Spoken */}
+                      <div className="flex flex-wrap gap-2 justify-center items-center">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Speaks:</p>
+                        {mentor.languages.map((language, idx) => (
+                          <Badge key={idx} variant="secondary" className="text-xs">
+                            {language}
+                          </Badge>
+                        ))}
+                      </div>
+
                       {/* Connect Button */}
                       <Button
                         className="w-full mt-2"
@@ -344,10 +354,9 @@ export default function Home() {
           <SimpleEmailModal
             open={isEmailModalOpen}
             onOpenChange={setIsEmailModalOpen}
-            mentorName={selectedMentor.name}
-            mentorRole={selectedMentor.currentRole}
-            mentorCompany={selectedMentor.currentCompany}
-            studentName={currentStudent.name}
+            mentor={selectedMentor}
+            student={currentStudent}
+            matchScore={selectedMentor.matchScore}
           />
         )}
       </div>
