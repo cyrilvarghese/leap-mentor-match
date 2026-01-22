@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,7 +24,7 @@ import { cities } from "@/lib/data/cities";
 import { fetchMentorsWithRealProfiles, type Mentor } from "@/lib/data/mentors";
 import { getStudentByLinkedIn, type Student } from "@/lib/data/students";
 import { SimpleEmailModal } from "@/components/SimpleEmailModal";
-import { MapPin, Loader2 } from "lucide-react";
+import { MapPin, Loader2, Check } from "lucide-react";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("MS in data science germany");
@@ -36,6 +36,14 @@ export default function Home() {
   const [currentStudent, setCurrentStudent] = useState<Student | null>(null);
   const [selectedMentor, setSelectedMentor] = useState<Mentor | null>(null);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to results when they appear
+  useEffect(() => {
+    if (showResults && resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [showResults]);
 
   // Validation
   const isSearchQueryValid = searchQuery.trim().length >= 10;
@@ -230,7 +238,7 @@ export default function Home() {
 
         {/* Mentor Cards */}
         {showResults && !isLoading && mentors.length > 0 && (
-          <div className="space-y-6">
+          <div ref={resultsRef} className="space-y-6">
             <div className="text-center">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
                 Your Top 3 Mentor Matches
@@ -261,6 +269,12 @@ export default function Home() {
                           {mentor.matchScore !== undefined && (
                             <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold">
                               {mentor.matchScore}% Match
+                            </Badge>
+                          )}
+                          {mentor.preStudyBackground.city.toLowerCase() === selectedCity.toLowerCase() && (
+                            <Badge variant="outline" className="border-green-500 bg-green-50 text-green-700 font-semibold">
+                              <Check className="w-3 h-3 mr-1" />
+                              Same City
                             </Badge>
                           )}
                         </div>
