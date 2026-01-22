@@ -1,65 +1,298 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { cities } from "@/lib/data/cities";
+import { fetchMentorsWithRealProfiles, type Mentor } from "@/lib/data/mentors";
+import { MapPin, Loader2 } from "lucide-react";
 
 export default function Home() {
+  const [searchQuery, setSearchQuery] = useState("MS in data science germany");
+  const [linkedinUrl, setLinkedinUrl] = useState("https://www.linkedin.com/in/cyril-philip-varghese/");
+  const [selectedCity, setSelectedCity] = useState("Bangalore");
+  const [showResults, setShowResults] = useState(false);
+  const [mentors, setMentors] = useState<Mentor[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Validation
+  const isSearchQueryValid = searchQuery.trim().length >= 10;
+  const isLinkedinUrlValid =
+    linkedinUrl.trim().length > 0 &&
+    linkedinUrl.includes("linkedin.com");
+  const isCityValid = selectedCity.trim().length > 0;
+  const isFormValid = isSearchQueryValid && isLinkedinUrlValid && isCityValid;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!isFormValid) {
+      return;
+    }
+
+    console.log({
+      searchQuery,
+      linkedinUrl,
+      selectedCity,
+    });
+
+    // Fetch mentor results with real profiles based on search query
+    setIsLoading(true);
+    try {
+      const fetchedMentors = await fetchMentorsWithRealProfiles(searchQuery);
+      setMentors(fetchedMentors);
+      setShowResults(true);
+    } catch (error) {
+      console.error('Error fetching mentors:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 flex items-center justify-center p-4">
+      <div className="w-full max-w-5xl space-y-8">
+        {/* Header */}
+        <div className="text-center space-y-2">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            Find Your Perfect Mentor
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-slate-600 dark:text-slate-400">
+            Connect with mentors who studied abroad in your target country
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {/* Search Form Card */}
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle>Start Your Search</CardTitle>
+            <CardDescription>
+              Tell us about your study abroad plans and we'll match you with the perfect mentors
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* All inputs in one row */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* Search Query Input */}
+                <div className="space-y-2">
+                  <Label htmlFor="search-query">
+                    What do you want to study? <span className="text-red-500">*</span>
+                  </Label>
+                  <Input
+                    id="search-query"
+                    type="text"
+                    placeholder="e.g., MS in Data Science"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={
+                      searchQuery.length > 0 && !isSearchQueryValid
+                        ? "border-red-500 focus-visible:ring-red-500"
+                        : ""
+                    }
+                  />
+                  {searchQuery.length > 0 && !isSearchQueryValid && (
+                    <p className="text-xs text-red-500">
+                      Min 10 characters
+                    </p>
+                  )}
+                </div>
+
+                {/* LinkedIn URL Input */}
+                <div className="space-y-2">
+                  <Label htmlFor="linkedin-url">
+                    LinkedIn Profile URL <span className="text-red-500">*</span>
+                  </Label>
+                  <Input
+                    id="linkedin-url"
+                    type="url"
+                    placeholder="linkedin.com/in/your-profile"
+                    value={linkedinUrl}
+                    onChange={(e) => setLinkedinUrl(e.target.value)}
+                    className={
+                      linkedinUrl.length > 0 && !isLinkedinUrlValid
+                        ? "border-red-500 focus-visible:ring-red-500"
+                        : ""
+                    }
+                  />
+                  {linkedinUrl.length > 0 && !isLinkedinUrlValid && (
+                    <p className="text-xs text-red-500">
+                      Invalid LinkedIn URL
+                    </p>
+                  )}
+                </div>
+
+                {/* City Dropdown */}
+                <div className="space-y-2">
+                  <Label htmlFor="city">
+                    Current City <span className="text-red-500">*</span>
+                  </Label>
+                  <Select value={selectedCity} onValueChange={setSelectedCity}>
+                    <SelectTrigger id="city">
+                      <SelectValue placeholder="Select city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {cities.map((city) => (
+                        <SelectItem key={city} value={city}>
+                          {city}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <Button
+                type="submit"
+                className="w-full"
+                size="lg"
+                disabled={!isFormValid || isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Finding Mentors...
+                  </>
+                ) : (
+                  "Find Mentors"
+                )}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+
+        {/* Footer Note */}
+        {!showResults && (
+          <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+            We'll match you with exactly 3 mentors who share your background
+          </p>
+        )}
+
+        {/* Loading State */}
+        {isLoading && (
+          <div className="flex flex-col items-center justify-center py-12 space-y-4">
+            <Loader2 className="h-12 w-12 animate-spin text-slate-600" />
+            <p className="text-lg text-slate-600 dark:text-slate-400">
+              Finding your perfect mentor matches...
+            </p>
+          </div>
+        )}
+
+        {/* Mentor Cards */}
+        {showResults && !isLoading && mentors.length > 0 && (
+          <div className="space-y-6">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
+                Your Top 3 Mentor Matches
+              </h2>
+              <p className="text-slate-600 dark:text-slate-400 mt-2">
+                Based on your background and study goals
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {mentors.map((mentor) => (
+                <Card key={mentor.id} className="hover:shadow-xl transition-shadow cursor-pointer">
+                  <CardContent className="pt-6">
+                    <div className="flex flex-col items-center text-center space-y-4">
+                      {/* Avatar */}
+                      <Avatar className="w-20 h-20">
+                        <AvatarImage src={mentor.profilePicUrl} alt={mentor.name} />
+                        <AvatarFallback>{mentor.name.charAt(0)}</AvatarFallback>
+                      </Avatar>
+
+                      {/* Name and Badge */}
+                      <div className="space-y-2">
+                        <h3 className="font-bold text-lg">{mentor.name}</h3>
+                        <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
+                          {mentor.badge}
+                        </Badge>
+                      </div>
+
+                      {/* Current Role */}
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                          {mentor.currentRole}
+                        </p>
+                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                          {mentor.currentCompany}
+                        </p>
+                      </div>
+
+                      {/* Education - What they studied */}
+                      <div className="w-full bg-slate-50 dark:bg-slate-800 rounded-lg p-3 space-y-1">
+                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                          Studied
+                        </p>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                          {mentor.postgradCourse.degree} in {mentor.postgradCourse.specialization}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">
+                          {mentor.postgradCourse.university}, {mentor.postgradCourse.country}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Graduated {mentor.postgradCourse.graduationYear}
+                        </p>
+                      </div>
+
+                      {/* Pre-Study Background */}
+                      <div className="w-full bg-blue-50 dark:bg-blue-950 rounded-lg p-3 space-y-2">
+                        <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase">
+                          Before Studying
+                        </p>
+                        <div className="space-y-1 text-left">
+                          <div className="flex items-start gap-2">
+                            <MapPin className="w-3 h-3 mt-0.5 flex-shrink-0 text-blue-600" />
+                            <p className="text-sm text-slate-700 dark:text-slate-300">
+                              From {mentor.preStudyBackground.city}
+                            </p>
+                          </div>
+                          <p className="text-sm text-slate-700 dark:text-slate-300">
+                            {mentor.preStudyBackground.role} in {mentor.preStudyBackground.industry}
+                          </p>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">
+                            {mentor.preStudyBackground.yearsOfExperience} years experience
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {mentor.preStudyBackground.skills.slice(0, 3).map((skill, idx) => (
+                            <Badge key={idx} variant="outline" className="text-xs bg-white dark:bg-slate-900">
+                              {skill}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* View Profile Button */}
+                      <Button className="w-full mt-2" variant="default">
+                        Connect with {mentor.name.split(" ")[0]}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </main>
   );
 }

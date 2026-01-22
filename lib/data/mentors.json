@@ -1,0 +1,750 @@
+[
+  {
+    "id": "ds-1",
+    "name": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "linkedinUrl": "https://linkedin.com/in/priyasharma",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    "undergradCourse": {
+      "degree": "BTech",
+      "specialization": "Computer Science",
+      "university": "IIT Bangalore",
+      "graduationYear": 2015
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Data Science",
+      "university": "Technical University of Munich",
+      "country": "Germany",
+      "graduationYear": 2020
+    },
+    "currentRole": "Senior Data Scientist",
+    "currentCompany": "Google",
+    "currentCity": "San Francisco",
+    "languages": ["English", "Hindi", "Mandarin"],
+    "bio": "Hey there! I'm Priya, and I made the leap from a Data Analyst role in Bangalore to studying Data Science in Germany. Now I'm at Google working on recommendation systems. I know firsthand how overwhelming the application process can be, especially when you're coming from India. I'd love to help you navigate university applications, visa processes, and share what it's really like to study and work in Europe. Let's chat about building your data science career!",
+    "preStudyBackground": {
+      "city": "Bangalore",
+      "industry": "Software",
+      "role": "Data Analyst",
+      "yearsOfExperience": 3,
+      "skills": ["Python", "SQL", "Data Analysis", "Statistics"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "6:00 PM - 7:00 PM IST", "available": true },
+      { "day": "Wednesday", "time": "7:00 PM - 8:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "10:00 AM - 11:00 AM IST", "available": false },
+      { "day": "Saturday", "time": "3:00 PM - 4:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "ds-2",
+    "name": "Raj Kumar",
+    "email": "raj.kumar@example.com",
+    "linkedinUrl": "https://linkedin.com/in/rajkumar",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Raj",
+    "undergradCourse": {
+      "degree": "BE",
+      "specialization": "Information Technology",
+      "university": "Mumbai University",
+      "graduationYear": 2016
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Data Science",
+      "university": "University of Munich",
+      "country": "Germany",
+      "graduationYear": 2019
+    },
+    "currentRole": "ML Engineer",
+    "currentCompany": "Microsoft",
+    "currentCity": "Seattle",
+    "languages": ["English", "Hindi", "Marathi"],
+    "bio": "Namaste! I'm Raj, and I transitioned from being a Software Engineer in Mumbai to pursuing Data Science in Germany. Today, I work on NLP and machine learning at Microsoft. I can help you with everything from GRE prep and university shortlisting to adapting to life in Germany. I also love talking about career pivots - how to position your tech background for ML roles. Feel free to reach out!",
+    "preStudyBackground": {
+      "city": "Mumbai",
+      "industry": "Technology",
+      "role": "Software Engineer",
+      "yearsOfExperience": 2,
+      "skills": ["Python", "Java", "Machine Learning", "SQL"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "8:00 PM - 9:00 PM IST", "available": true },
+      { "day": "Thursday", "time": "8:00 PM - 9:00 PM IST", "available": true },
+      { "day": "Sunday", "time": "9:00 AM - 10:00 AM IST", "available": true }
+    ]
+  },
+  {
+    "id": "ds-3",
+    "name": "Aditya Verma",
+    "email": "aditya.verma@example.com",
+    "linkedinUrl": "https://linkedin.com/in/adityaverma",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya",
+    "undergradCourse": {
+      "degree": "BTech",
+      "specialization": "Electronics Engineering",
+      "university": "Delhi Technological University",
+      "graduationYear": 2017
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Data Science",
+      "university": "Berlin Institute of Technology",
+      "country": "Germany",
+      "graduationYear": 2021
+    },
+    "currentRole": "Data Scientist",
+    "currentCompany": "Amazon",
+    "currentCity": "Berlin",
+    "languages": ["English", "Hindi", "German"],
+    "bio": "Hi! I'm Aditya, and I went from being a Business Analyst in Bangalore to studying Data Science in Berlin. Now I work at Amazon on customer analytics. I'm passionate about helping students, especially women in tech, navigate their study abroad journey. Whether you need help with SOPs, choosing the right program, or understanding the German culture, I'm here to guide you!",
+    "preStudyBackground": {
+      "city": "Bangalore",
+      "industry": "Technology",
+      "role": "Business Analyst",
+      "yearsOfExperience": 2,
+      "skills": ["Python", "SQL", "Excel", "Analytics"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "8:00 PM - 9:00 PM IST", "available": true },
+      { "day": "Wednesday", "time": "6:00 PM - 7:00 PM IST", "available": false },
+      { "day": "Friday", "time": "7:00 PM - 8:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "ds-4",
+    "name": "Arjun Mehta",
+    "email": "arjun.mehta@example.com",
+    "linkedinUrl": "https://linkedin.com/in/arjunmehta",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+    "undergradCourse": {
+      "degree": "BSc",
+      "specialization": "Mathematics",
+      "university": "National University of Singapore",
+      "graduationYear": 2015
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Artificial Intelligence",
+      "university": "ETH Zurich",
+      "country": "Switzerland",
+      "graduationYear": 2020
+    },
+    "currentRole": "AI Research Scientist",
+    "currentCompany": "Meta",
+    "currentCity": "London",
+    "languages": ["English", "Mandarin"],
+    "bio": "Hello! I'm Arjun, a former Quantitative Analyst who pivoted to AI research. I studied at ETH Zurich and now work on cutting-edge AI at Meta. If you're interested in research-oriented programs, I can guide you through the academic application process, research proposal writing, and connecting with professors. Happy to share my Switzerland experience too!",
+    "preStudyBackground": {
+      "city": "Singapore",
+      "industry": "Finance",
+      "role": "Quantitative Analyst",
+      "yearsOfExperience": 4,
+      "skills": ["Python", "Mathematics", "Statistics", "R"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "7:00 PM - 8:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "2:00 PM - 3:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "pd-1",
+    "name": "Ananya Iyer",
+    "email": "ananya.iyer@example.com",
+    "linkedinUrl": "https://linkedin.com/in/ananyaiyer",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
+    "undergradCourse": {
+      "degree": "BFA",
+      "specialization": "Graphic Design",
+      "university": "Parsons School of Design",
+      "graduationYear": 2014
+    },
+    "postgradCourse": {
+      "degree": "MDes",
+      "specialization": "Product Design",
+      "university": "Royal College of Art",
+      "country": "United Kingdom",
+      "graduationYear": 2019
+    },
+    "currentRole": "Senior Product Designer",
+    "currentCompany": "Apple",
+    "currentCity": "Cupertino",
+    "languages": ["English", "Spanish"],
+    "bio": "Hi! I'm Ananya, and I transformed my career from graphic design to product design by studying at the Royal College of Art in London. Now I design experiences at Apple that millions of people use every day. I can help you build a killer design portfolio, navigate the UK application process, and understand what top tech companies look for in designers. Whether you're pivoting into UX or deepening your design skills, I'm here to help!",
+    "preStudyBackground": {
+      "city": "New York",
+      "industry": "Advertising",
+      "role": "Graphic Designer",
+      "yearsOfExperience": 3,
+      "skills": ["Figma", "Adobe Creative Suite", "Prototyping", "UI Design"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "7:00 PM - 8:00 PM IST", "available": false },
+      { "day": "Wednesday", "time": "6:30 PM - 7:30 PM IST", "available": true },
+      { "day": "Friday", "time": "8:00 PM - 9:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "11:00 AM - 12:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "pd-2",
+    "name": "Rohan Desai",
+    "email": "rohan.desai@example.com",
+    "linkedinUrl": "https://linkedin.com/in/rohandesai",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Arjun",
+    "undergradCourse": {
+      "degree": "BDes",
+      "specialization": "Industrial Design",
+      "university": "National Institute of Design",
+      "graduationYear": 2016
+    },
+    "postgradCourse": {
+      "degree": "MDes",
+      "specialization": "Interaction Design",
+      "university": "Design Academy Eindhoven",
+      "country": "Netherlands",
+      "graduationYear": 2020
+    },
+    "currentRole": "UX Design Lead",
+    "currentCompany": "Airbnb",
+    "currentCity": "Amsterdam",
+    "languages": ["English", "Hindi", "Gujarati"],
+    "bio": "Hey! I'm Rohan, and I went from designing products at NID to studying Interaction Design in Netherlands. Today, I lead UX design at Airbnb. I'm really passionate about mentoring Indian students who want to study design abroad. I can help with portfolio reviews, university selection, and making the most of your design education. Let's connect!",
+    "preStudyBackground": {
+      "city": "Pune",
+      "industry": "Technology",
+      "role": "UI Designer",
+      "yearsOfExperience": 2,
+      "skills": ["Sketch", "Figma", "User Research", "Wireframing"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "9:00 PM - 10:00 PM IST", "available": true },
+      { "day": "Thursday", "time": "7:30 PM - 8:30 PM IST", "available": true },
+      { "day": "Sunday", "time": "10:00 AM - 11:00 AM IST", "available": true }
+    ]
+  },
+  {
+    "id": "pd-3",
+    "name": "Sneha Reddy",
+    "email": "sneha.reddy@example.com",
+    "linkedinUrl": "https://linkedin.com/in/snehareddy",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sophie",
+    "undergradCourse": {
+      "degree": "BA",
+      "specialization": "Visual Communication",
+      "university": "University of London",
+      "graduationYear": 2017
+    },
+    "postgradCourse": {
+      "degree": "MA",
+      "specialization": "User Experience Design",
+      "university": "Parsons School of Design",
+      "country": "USA",
+      "graduationYear": 2021
+    },
+    "currentRole": "Product Designer",
+    "currentCompany": "Spotify",
+    "currentCity": "New York",
+    "languages": ["English", "French"],
+    "bio": "Hi! I'm Sneha, and I made the transition from web design to UX by studying at Parsons in NYC. Now I design music experiences at Spotify. I love helping aspiring designers understand the difference between good design schools and great ones. Happy to chat about US applications, F1 visa process, and finding design jobs in America!",
+    "preStudyBackground": {
+      "city": "London",
+      "industry": "E-commerce",
+      "role": "Web Designer",
+      "yearsOfExperience": 2,
+      "skills": ["HTML/CSS", "Figma", "User Testing", "Design Systems"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "6:00 PM - 7:00 PM IST", "available": true },
+      { "day": "Friday", "time": "9:00 PM - 10:00 PM IST", "available": false }
+    ]
+  },
+  {
+    "id": "pd-4",
+    "name": "Kavya Nair",
+    "email": "kavya.nair@example.com",
+    "linkedinUrl": "https://linkedin.com/in/kavyanair",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Kavya",
+    "undergradCourse": {
+      "degree": "BSc",
+      "specialization": "Psychology",
+      "university": "Christ University",
+      "graduationYear": 2019
+    },
+    "postgradCourse": {
+      "degree": "MDes",
+      "specialization": "Design Research",
+      "university": "Central Saint Martins",
+      "country": "United Kingdom",
+      "graduationYear": 2022
+    },
+    "currentRole": "Design Researcher",
+    "currentCompany": "IDEO",
+    "currentCity": "London",
+    "languages": ["English", "Hindi", "Malayalam"],
+    "bio": "Hi! I'm Kavya, and I combined my psychology background with design research at Central Saint Martins. Now I work at IDEO uncovering user insights. If you're interested in the research side of design or making unconventional transitions into design, I'd love to help. I can also share tips on scholarships and funding for UK programs!",
+    "preStudyBackground": {
+      "city": "Bangalore",
+      "industry": "Design",
+      "role": "UX Researcher",
+      "yearsOfExperience": 1,
+      "skills": ["Qualitative Research", "User Interviews", "Figma", "Design Thinking"]
+    },
+    "bookingSlots": [
+      { "day": "Wednesday", "time": "8:00 PM - 9:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "1:00 PM - 2:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "cs-1",
+    "name": "Karthik Krishnan",
+    "email": "karthik.krishnan@example.com",
+    "linkedinUrl": "https://linkedin.com/in/karthikkrishnan",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+    "undergradCourse": {
+      "degree": "BS",
+      "specialization": "Computer Engineering",
+      "university": "Seoul National University",
+      "graduationYear": 2017
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Computer Science",
+      "university": "Carnegie Mellon University",
+      "country": "USA",
+      "graduationYear": 2020
+    },
+    "currentRole": "Senior Software Engineer",
+    "currentCompany": "Google",
+    "currentCity": "Mountain View",
+    "languages": ["English", "Korean"],
+    "bio": "Hello! I'm Karthik, and I went from full-stack development to studying CS at CMU. Now I build distributed systems at Google. I can help you with technical interview prep, choosing between top CS programs, and navigating the competitive US application process. Let's talk about systems, algorithms, and your career goals!",
+    "preStudyBackground": {
+      "city": "Seoul",
+      "industry": "Technology",
+      "role": "Full Stack Developer",
+      "yearsOfExperience": 3,
+      "skills": ["Java", "JavaScript", "React", "Node.js"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "9:00 PM - 10:00 PM IST", "available": true },
+      { "day": "Thursday", "time": "6:00 PM - 7:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "12:00 PM - 1:00 PM IST", "available": false }
+    ]
+  },
+  {
+    "id": "cs-2",
+    "name": "Ananya Singh",
+    "email": "ananya.singh@example.com",
+    "linkedinUrl": "https://linkedin.com/in/ananyasingh",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ananya",
+    "undergradCourse": {
+      "degree": "BTech",
+      "specialization": "Computer Science",
+      "university": "IIT Delhi",
+      "graduationYear": 2016
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Computer Science",
+      "university": "Stanford University",
+      "country": "USA",
+      "graduationYear": 2019
+    },
+    "currentRole": "Tech Lead",
+    "currentCompany": "Amazon",
+    "currentCity": "Seattle",
+    "languages": ["English", "Hindi"],
+    "bio": "Hi there! I'm Ananya, went from IIT Delhi to Stanford, and now I lead backend teams at Amazon. I know the IIT to US MS path very well and can help you maximize your profile for top schools. Whether it's GRE strategy, SOP writing, or understanding what Stanford/MIT/Berkeley look for - I've got you covered!",
+    "preStudyBackground": {
+      "city": "Delhi",
+      "industry": "Software",
+      "role": "Backend Developer",
+      "yearsOfExperience": 2,
+      "skills": ["Python", "Java", "AWS", "System Design"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "7:00 PM - 8:00 PM IST", "available": true },
+      { "day": "Friday", "time": "8:00 PM - 9:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "cs-3",
+    "name": "Siddharth Singh",
+    "email": "siddharth.singh@example.com",
+    "linkedinUrl": "https://linkedin.com/in/siddharthsingh",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus",
+    "undergradCourse": {
+      "degree": "BS",
+      "specialization": "Software Engineering",
+      "university": "Boston University",
+      "graduationYear": 2013
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Software Engineering",
+      "university": "MIT",
+      "country": "USA",
+      "graduationYear": 2018
+    },
+    "currentRole": "Software Architect",
+    "currentCompany": "Netflix",
+    "currentCity": "Los Gatos",
+    "languages": ["English"],
+    "bio": "Hey! I'm Siddharth, and after working in finance, I did my Master's at MIT to deepen my systems knowledge. Now I architect microservices at Netflix. I can help you understand if a Master's is right for you, especially if you're already working. Let's talk about career transitions and making grad school count!",
+    "preStudyBackground": {
+      "city": "Boston",
+      "industry": "Finance",
+      "role": "Software Developer",
+      "yearsOfExperience": 4,
+      "skills": ["C++", "Java", "Microservices", "Docker"]
+    },
+    "bookingSlots": [
+      { "day": "Wednesday", "time": "9:00 PM - 10:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "cs-4",
+    "name": "Neha Gupta",
+    "email": "neha.gupta@example.com",
+    "linkedinUrl": "https://linkedin.com/in/nehagupta",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Neha",
+    "undergradCourse": {
+      "degree": "BE",
+      "specialization": "Information Science",
+      "university": "BMS College of Engineering",
+      "graduationYear": 2017
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Computer Science",
+      "university": "University of Toronto",
+      "country": "Canada",
+      "graduationYear": 2021
+    },
+    "currentRole": "Engineering Manager",
+    "currentCompany": "Microsoft",
+    "currentCity": "Toronto",
+    "languages": ["English", "Hindi", "Kannada"],
+    "bio": "Hello! I'm Neha, and I went from Bangalore to Toronto for my Master's. Now I manage engineering teams at Microsoft. If you're considering Canada for your studies, I can help you understand the application process, PR pathways, and work opportunities. Canada is a great alternative to the US - let me show you why!",
+    "preStudyBackground": {
+      "city": "Bangalore",
+      "industry": "Technology",
+      "role": "Software Engineer",
+      "yearsOfExperience": 3,
+      "skills": ["C#", ".NET", "Azure", "Leadership"]
+    },
+    "bookingSlots": [
+      { "day": "Thursday", "time": "9:00 PM - 10:00 PM IST", "available": true },
+      { "day": "Sunday", "time": "11:00 AM - 12:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "mba-1",
+    "name": "Vikram Malhotra",
+    "email": "vikram.malhotra@example.com",
+    "linkedinUrl": "https://linkedin.com/in/vikrammalhotra",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert",
+    "undergradCourse": {
+      "degree": "BBA",
+      "specialization": "Business Administration",
+      "university": "National University of Singapore",
+      "graduationYear": 2015
+    },
+    "postgradCourse": {
+      "degree": "MBA",
+      "specialization": "Business Administration",
+      "university": "INSEAD",
+      "country": "France",
+      "graduationYear": 2020
+    },
+    "currentRole": "Product Manager",
+    "currentCompany": "Google",
+    "currentCity": "Singapore",
+    "languages": ["English", "Mandarin", "French"],
+    "bio": "Hi! I'm Vikram, and I did my MBA at INSEAD after working in consulting. Now I'm a PM at Google managing product strategy. I can help you understand if an MBA is the right move, how to craft compelling application essays, and navigate the interview process. INSEAD was an incredible one-year program - happy to share insights!",
+    "preStudyBackground": {
+      "city": "Singapore",
+      "industry": "Consulting",
+      "role": "Business Analyst",
+      "yearsOfExperience": 3,
+      "skills": ["Strategy", "Excel", "Data Analysis", "Presentations"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "7:30 PM - 8:30 PM IST", "available": true },
+      { "day": "Wednesday", "time": "8:30 PM - 9:30 PM IST", "available": false },
+      { "day": "Friday", "time": "7:00 PM - 8:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "mba-2",
+    "name": "Simran Kaur",
+    "email": "simran.kaur@example.com",
+    "linkedinUrl": "https://linkedin.com/in/simrankaur",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Simran",
+    "undergradCourse": {
+      "degree": "BCom",
+      "specialization": "Finance",
+      "university": "Sydenham College",
+      "graduationYear": 2014
+    },
+    "postgradCourse": {
+      "degree": "MBA",
+      "specialization": "Strategy",
+      "university": "London Business School",
+      "country": "United Kingdom",
+      "graduationYear": 2019
+    },
+    "currentRole": "Strategy Consultant",
+    "currentCompany": "McKinsey & Company",
+    "currentCity": "Mumbai",
+    "languages": ["English", "Hindi", "Punjabi"],
+    "bio": "Sat Sri Akal! I'm Simran, and I transitioned from banking to consulting via my LBS MBA. Now I work at McKinsey helping companies solve complex problems. I'm passionate about helping Indian students, especially women, break into consulting. Let me guide you through the MBA application maze, GMAT prep, and consulting recruitment!",
+    "preStudyBackground": {
+      "city": "Mumbai",
+      "industry": "Banking",
+      "role": "Investment Analyst",
+      "yearsOfExperience": 4,
+      "skills": ["Financial Modeling", "Excel", "PowerPoint", "Market Research"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "9:00 PM - 10:00 PM IST", "available": true },
+      { "day": "Saturday", "time": "4:00 PM - 5:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "mba-3",
+    "name": "Rahul Kapoor",
+    "email": "rahul.kapoor@example.com",
+    "linkedinUrl": "https://linkedin.com/in/rahulkapoor",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+    "undergradCourse": {
+      "degree": "BS",
+      "specialization": "Engineering",
+      "university": "UC Berkeley",
+      "graduationYear": 2017
+    },
+    "postgradCourse": {
+      "degree": "MBA",
+      "specialization": "Product Management",
+      "university": "HEC Paris",
+      "country": "France",
+      "graduationYear": 2021
+    },
+    "currentRole": "Senior Product Manager",
+    "currentCompany": "Meta",
+    "currentCity": "Paris",
+    "languages": ["English", "French"],
+    "bio": "Hello! I'm Rahul, and I did my MBA at HEC Paris to transition from engineering to product management. Now I lead product at Meta. If you're a techie looking to move into PM or business roles, an MBA can be transformative. I can help you understand European business schools and the PM career track!",
+    "preStudyBackground": {
+      "city": "San Francisco",
+      "industry": "Technology",
+      "role": "Technical Product Manager",
+      "yearsOfExperience": 2,
+      "skills": ["Product Strategy", "Agile", "SQL", "User Research"]
+    },
+    "bookingSlots": [
+      { "day": "Thursday", "time": "6:30 PM - 7:30 PM IST", "available": true },
+      { "day": "Sunday", "time": "2:00 PM - 3:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "mba-4",
+    "name": "Aisha Ahmed",
+    "email": "aisha.ahmed@example.com",
+    "linkedinUrl": "https://linkedin.com/in/aishaahmed",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Aisha",
+    "undergradCourse": {
+      "degree": "BA",
+      "specialization": "Marketing",
+      "university": "American University of Dubai",
+      "graduationYear": 2015
+    },
+    "postgradCourse": {
+      "degree": "MBA",
+      "specialization": "Marketing",
+      "university": "IE Business School",
+      "country": "Spain",
+      "graduationYear": 2020
+    },
+    "currentRole": "Marketing Director",
+    "currentCompany": "Unilever",
+    "currentCity": "Dubai",
+    "languages": ["English", "Arabic", "Spanish"],
+    "bio": "Marhaba! I'm Aisha, and I specialized in marketing at IE Business School in Madrid. Now I lead marketing strategy at Unilever. Spain is an underrated gem for MBA programs - great education, lower cost, and amazing lifestyle. I can help you with applications, scholarships, and building a marketing career. Let's chat!",
+    "preStudyBackground": {
+      "city": "Dubai",
+      "industry": "Retail",
+      "role": "Brand Manager",
+      "yearsOfExperience": 3,
+      "skills": ["Brand Strategy", "Digital Marketing", "Analytics", "Campaign Management"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "8:30 PM - 9:30 PM IST", "available": true },
+      { "day": "Wednesday", "time": "7:30 PM - 8:30 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "me-1",
+    "name": "Aarav Patel",
+    "email": "aarav.patel@example.com",
+    "linkedinUrl": "https://linkedin.com/in/aaravpatel",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+    "undergradCourse": {
+      "degree": "BEng",
+      "specialization": "Mechanical Engineering",
+      "university": "University of Waterloo",
+      "graduationYear": 2016
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Robotics",
+      "university": "ETH Zurich",
+      "country": "Switzerland",
+      "graduationYear": 2020
+    },
+    "currentRole": "Robotics Engineer",
+    "currentCompany": "Boston Dynamics",
+    "currentCity": "Boston",
+    "languages": ["English"],
+    "bio": "Hey! I'm Aarav, and I specialized in robotics at ETH Zurich. Now I work on cutting-edge robots at Boston Dynamics. Switzerland has some of the best engineering programs in the world. I can help you with research-focused applications, lab selection, and building robotics projects for your portfolio. Let's make robots together!",
+    "preStudyBackground": {
+      "city": "Toronto",
+      "industry": "Automotive",
+      "role": "Mechanical Engineer",
+      "yearsOfExperience": 3,
+      "skills": ["CAD", "SolidWorks", "Python", "Control Systems"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "6:30 PM - 7:30 PM IST", "available": true },
+      { "day": "Friday", "time": "6:00 PM - 7:00 PM IST", "available": false },
+      { "day": "Sunday", "time": "3:00 PM - 4:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "me-2",
+    "name": "Vikram Reddy",
+    "email": "vikram.reddy@example.com",
+    "linkedinUrl": "https://linkedin.com/in/vikramreddy",
+    "badge": "TOP MATCH",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram",
+    "undergradCourse": {
+      "degree": "BTech",
+      "specialization": "Mechanical Engineering",
+      "university": "IIT Madras",
+      "graduationYear": 2016
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Mechanical Engineering",
+      "university": "Technical University of Munich",
+      "country": "Germany",
+      "graduationYear": 2019
+    },
+    "currentRole": "Autonomous Systems Engineer",
+    "currentCompany": "Tesla",
+    "currentCity": "Fremont",
+    "languages": ["English", "Hindi", "Telugu"],
+    "bio": "Hi! I'm Vikram, IIT Madras to TU Munich to Tesla - that's been my journey! I work on autonomous vehicle systems now. Germany is perfect for mechanical and automotive engineering with strong industry connections. I can help you with TU9 universities, DAAD scholarships, and German language basics. Feel free to reach out!",
+    "preStudyBackground": {
+      "city": "Chennai",
+      "industry": "Manufacturing",
+      "role": "Design Engineer",
+      "yearsOfExperience": 2,
+      "skills": ["MATLAB", "CAD", "Thermodynamics", "Manufacturing"]
+    },
+    "bookingSlots": [
+      { "day": "Monday", "time": "10:00 PM - 11:00 PM IST", "available": true },
+      { "day": "Thursday", "time": "8:00 PM - 9:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "me-3",
+    "name": "Diya Nambiar",
+    "email": "diya.nambiar@example.com",
+    "linkedinUrl": "https://linkedin.com/in/diyanambiar",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa",
+    "undergradCourse": {
+      "degree": "BSc",
+      "specialization": "Aerospace Engineering",
+      "university": "University of Washington",
+      "graduationYear": 2019
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Aerospace Engineering",
+      "university": "Delft University of Technology",
+      "country": "Netherlands",
+      "graduationYear": 2021
+    },
+    "currentRole": "R&D Engineer",
+    "currentCompany": "SpaceX",
+    "currentCity": "Hawthorne",
+    "languages": ["English", "Dutch"],
+    "bio": "Hi! I'm Diya, and I studied aerospace at TU Delft before joining SpaceX. Netherlands has amazing engineering programs and is super international. I can help you understand European aerospace programs, research opportunities, and what it takes to work in the space industry. Ad astra!",
+    "preStudyBackground": {
+      "city": "Seattle",
+      "industry": "Aerospace",
+      "role": "Junior Engineer",
+      "yearsOfExperience": 1,
+      "skills": ["CATIA", "Fluid Dynamics", "MATLAB", "Structural Analysis"]
+    },
+    "bookingSlots": [
+      { "day": "Wednesday", "time": "7:00 PM - 8:00 PM IST", "available": true }
+    ]
+  },
+  {
+    "id": "me-4",
+    "name": "Karthik Menon",
+    "email": "karthik.menon@example.com",
+    "linkedinUrl": "https://linkedin.com/in/karthikmenon",
+    "badge": "RECOMMENDED",
+    "profilePicUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=Karthik",
+    "undergradCourse": {
+      "degree": "BE",
+      "specialization": "Electronics and Communication",
+      "university": "PES University",
+      "graduationYear": 2018
+    },
+    "postgradCourse": {
+      "degree": "MS",
+      "specialization": "Mechatronics",
+      "university": "RWTH Aachen University",
+      "country": "Germany",
+      "graduationYear": 2022
+    },
+    "currentRole": "Mechatronics Engineer",
+    "currentCompany": "Siemens",
+    "currentCity": "Munich",
+    "languages": ["English", "Hindi", "Kannada", "German"],
+    "bio": "Namaskara! I'm Karthik, and I specialized in mechatronics at RWTH Aachen. Now I design automation systems at Siemens in Germany. If you're interested in Industry 4.0, robotics, or staying in Germany after studies, I can guide you. I've also navigated the German job market and Blue Card process - happy to share my experience!",
+    "preStudyBackground": {
+      "city": "Bangalore",
+      "industry": "Industrial Automation",
+      "role": "Automation Engineer",
+      "yearsOfExperience": 2,
+      "skills": ["PLC Programming", "Robotics", "Sensors", "C++"]
+    },
+    "bookingSlots": [
+      { "day": "Tuesday", "time": "8:30 PM - 9:30 PM IST", "available": true },
+      { "day": "Saturday", "time": "5:00 PM - 6:00 PM IST", "available": true }
+    ]
+  }
+]
