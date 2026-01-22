@@ -1,0 +1,262 @@
+[
+  {
+    "id": "student-1",
+    "linkedinUrl": "https://www.linkedin.com/in/cyril-philip-varghese/",
+    "name": "Cyril Varghese",
+    "currentCity": "Bangalore",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Data Science",
+      "targetCountries": ["Germany", "USA"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Computer Science",
+      "currentRole": "Software Engineer",
+      "industry": "Technology",
+      "yearsOfExperience": 3,
+      "skills": ["Python", "Java", "SQL", "Machine Learning", "Data Analysis"],
+      "targetCareer": "Data Scientist"
+    }
+  },
+  {
+    "id": "student-2",
+    "linkedinUrl": "https://www.linkedin.com/in/aisha-khan-analytics/",
+    "name": "Aisha Khan",
+    "currentCity": "Mumbai",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Data Science",
+      "targetCountries": ["Germany", "Switzerland"]
+    },
+    "background": {
+      "undergradDegree": "BE",
+      "undergradSpecialization": "Electronics Engineering",
+      "currentRole": "Data Analyst",
+      "industry": "Software",
+      "yearsOfExperience": 2,
+      "skills": ["Python", "SQL", "Statistics", "Excel", "Tableau"],
+      "targetCareer": "ML Engineer"
+    }
+  },
+  {
+    "id": "student-3",
+    "linkedinUrl": "https://www.linkedin.com/in/rohan-finance-to-ds/",
+    "name": "Rohan Joshi",
+    "currentCity": "Delhi",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Artificial Intelligence",
+      "targetCountries": ["USA", "UK"]
+    },
+    "background": {
+      "undergradDegree": "BCom",
+      "undergradSpecialization": "Finance",
+      "currentRole": "Financial Analyst",
+      "industry": "Finance",
+      "yearsOfExperience": 4,
+      "skills": ["Excel", "Python", "R", "Statistics", "Financial Modeling"],
+      "targetCareer": "AI Researcher"
+    }
+  },
+  {
+    "id": "student-4",
+    "linkedinUrl": "https://www.linkedin.com/in/meera-design-student/",
+    "name": "Meera Nair",
+    "currentCity": "Bangalore",
+    "targetCourse": {
+      "degree": "MDes",
+      "specialization": "Product Design",
+      "targetCountries": ["UK", "Netherlands"]
+    },
+    "background": {
+      "undergradDegree": "BDes",
+      "undergradSpecialization": "Industrial Design",
+      "currentRole": "UX Designer",
+      "industry": "Technology",
+      "yearsOfExperience": 2,
+      "skills": ["Figma", "Adobe Creative Suite", "Prototyping", "User Research", "Design Thinking"],
+      "targetCareer": "Senior Product Designer"
+    }
+  },
+  {
+    "id": "student-5",
+    "linkedinUrl": "https://www.linkedin.com/in/kartik-ux-designer/",
+    "name": "Kartik Saxena",
+    "currentCity": "Pune",
+    "targetCourse": {
+      "degree": "MDes",
+      "specialization": "Interaction Design",
+      "targetCountries": ["USA", "Netherlands"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Information Technology",
+      "currentRole": "UI Designer",
+      "industry": "Technology",
+      "yearsOfExperience": 1,
+      "skills": ["Sketch", "Figma", "Wireframing", "HTML/CSS"],
+      "targetCareer": "UX Design Lead"
+    }
+  },
+  {
+    "id": "student-6",
+    "linkedinUrl": "https://www.linkedin.com/in/divya-graphic-designer/",
+    "name": "Divya Pillai",
+    "currentCity": "Mumbai",
+    "targetCourse": {
+      "degree": "MA",
+      "specialization": "User Experience Design",
+      "targetCountries": ["UK", "USA"]
+    },
+    "background": {
+      "undergradDegree": "BA",
+      "undergradSpecialization": "Visual Communication",
+      "currentRole": "Graphic Designer",
+      "industry": "Advertising",
+      "yearsOfExperience": 3,
+      "skills": ["Adobe Illustrator", "Photoshop", "InDesign", "Figma"],
+      "targetCareer": "Product Designer"
+    }
+  },
+  {
+    "id": "student-7",
+    "linkedinUrl": "https://www.linkedin.com/in/aman-fullstack-dev/",
+    "name": "Aman Gupta",
+    "currentCity": "Bangalore",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Computer Science",
+      "targetCountries": ["USA", "Canada"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Computer Science",
+      "currentRole": "Full Stack Developer",
+      "industry": "Technology",
+      "yearsOfExperience": 3,
+      "skills": ["JavaScript", "React", "Node.js", "Python", "AWS"],
+      "targetCareer": "Software Architect"
+    }
+  },
+  {
+    "id": "student-8",
+    "linkedinUrl": "https://www.linkedin.com/in/shreya-backend-dev/",
+    "name": "Shreya Menon",
+    "currentCity": "Chennai",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Software Engineering",
+      "targetCountries": ["USA"]
+    },
+    "background": {
+      "undergradDegree": "BE",
+      "undergradSpecialization": "Information Science",
+      "currentRole": "Backend Developer",
+      "industry": "Software",
+      "yearsOfExperience": 2,
+      "skills": ["Java", "Spring Boot", "PostgreSQL", "Docker", "Kubernetes"],
+      "targetCareer": "Senior Software Engineer"
+    }
+  },
+  {
+    "id": "student-9",
+    "linkedinUrl": "https://www.linkedin.com/in/arjun-cs-ai/",
+    "name": "Arjun Chopra",
+    "currentCity": "Delhi",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Computer Science",
+      "targetCountries": ["USA", "Canada"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Electronics and Communication",
+      "currentRole": "Software Engineer",
+      "industry": "Technology",
+      "yearsOfExperience": 2,
+      "skills": ["C++", "Python", "Machine Learning", "Algorithms"],
+      "targetCareer": "AI Engineer"
+    }
+  },
+  {
+    "id": "student-10",
+    "linkedinUrl": "https://www.linkedin.com/in/priyanka-mba-aspirant/",
+    "name": "Priyanka Agarwal",
+    "currentCity": "Mumbai",
+    "targetCourse": {
+      "degree": "MBA",
+      "specialization": "Business Administration",
+      "targetCountries": ["France", "UK"]
+    },
+    "background": {
+      "undergradDegree": "BBA",
+      "undergradSpecialization": "Marketing",
+      "currentRole": "Brand Manager",
+      "industry": "Retail",
+      "yearsOfExperience": 3,
+      "skills": ["Brand Strategy", "Digital Marketing", "Excel", "Market Research"],
+      "targetCareer": "Product Manager"
+    }
+  },
+  {
+    "id": "student-11",
+    "linkedinUrl": "https://www.linkedin.com/in/nikhil-consulting-mba/",
+    "name": "Nikhil Bhatia",
+    "currentCity": "Bangalore",
+    "targetCourse": {
+      "degree": "MBA",
+      "specialization": "Strategy",
+      "targetCountries": ["UK", "Spain"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Engineering",
+      "currentRole": "Business Analyst",
+      "industry": "Consulting",
+      "yearsOfExperience": 4,
+      "skills": ["Strategy", "Excel", "PowerPoint", "Data Analysis", "SQL"],
+      "targetCareer": "Strategy Consultant"
+    }
+  },
+  {
+    "id": "student-12",
+    "linkedinUrl": "https://www.linkedin.com/in/aditi-robotics-engineer/",
+    "name": "Aditi Srinivasan",
+    "currentCity": "Chennai",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Robotics",
+      "targetCountries": ["Switzerland", "Germany"]
+    },
+    "background": {
+      "undergradDegree": "BTech",
+      "undergradSpecialization": "Mechanical Engineering",
+      "currentRole": "Mechanical Engineer",
+      "industry": "Automotive",
+      "yearsOfExperience": 2,
+      "skills": ["CAD", "SolidWorks", "Python", "Control Systems", "MATLAB"],
+      "targetCareer": "Robotics Engineer"
+    }
+  },
+  {
+    "id": "student-13",
+    "linkedinUrl": "https://www.linkedin.com/in/varun-aerospace/",
+    "name": "Varun Khanna",
+    "currentCity": "Bangalore",
+    "targetCourse": {
+      "degree": "MS",
+      "specialization": "Aerospace Engineering",
+      "targetCountries": ["Netherlands", "Germany"]
+    },
+    "background": {
+      "undergradDegree": "BE",
+      "undergradSpecialization": "Aeronautical Engineering",
+      "currentRole": "Junior Engineer",
+      "industry": "Aerospace",
+      "yearsOfExperience": 1,
+      "skills": ["CATIA", "MATLAB", "Fluid Dynamics", "CAD"],
+      "targetCareer": "Aerospace Engineer"
+    }
+  }
+]

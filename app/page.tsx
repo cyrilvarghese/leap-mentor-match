@@ -53,10 +53,14 @@ export default function Home() {
       selectedCity,
     });
 
-    // Fetch mentor results with real profiles based on search query
+    // Fetch mentor results with real profiles using intelligent matching
     setIsLoading(true);
     try {
-      const fetchedMentors = await fetchMentorsWithRealProfiles(searchQuery);
+      const fetchedMentors = await fetchMentorsWithRealProfiles(
+        searchQuery,
+        linkedinUrl,
+        selectedCity
+      );
       setMentors(fetchedMentors);
       setShowResults(true);
     } catch (error) {
@@ -222,9 +226,16 @@ export default function Home() {
                       {/* Name and Badge */}
                       <div className="space-y-2">
                         <h3 className="font-bold text-lg">{mentor.name}</h3>
-                        <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
-                          {mentor.badge}
-                        </Badge>
+                        <div className="flex gap-2 flex-wrap justify-center">
+                          <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
+                            {mentor.badge}
+                          </Badge>
+                          {mentor.matchScore !== undefined && (
+                            <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold">
+                              {mentor.matchScore}% Match
+                            </Badge>
+                          )}
+                        </div>
                       </div>
 
                       {/* Current Role */}
