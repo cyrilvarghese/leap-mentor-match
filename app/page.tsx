@@ -383,25 +383,25 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {mentors.map((mentor) => (
                 <Card key={mentor.id} className="hover:shadow-xl transition-shadow cursor-pointer">
-                  <CardContent className="pt-6">
-                    <div className="flex flex-col items-center text-center space-y-4">
+                  <CardContent className="pt-4">
+                    <div className="flex flex-col items-center text-center space-y-3">
                       {/* Avatar */}
-                      <Avatar className="w-20 h-20">
+                      <Avatar className="w-16 h-16">
                         <AvatarImage src={mentor.profilePicUrl} alt={mentor.name} />
                         <AvatarFallback>{mentor.name.charAt(0)}</AvatarFallback>
                       </Avatar>
 
                       {/* Name and Badge */}
-                      <div className="space-y-2">
-                        <h3 className="font-bold text-lg">{mentor.name}</h3>
-                        <div className="flex gap-2 flex-wrap justify-center">
-                          <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
+                      <div className="space-y-1 min-h-[68px]">
+                        <h3 className="font-bold text-base">{mentor.name}</h3>
+                        <div className="flex gap-1.5 flex-wrap justify-center">
+                          <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100 text-xs">
                             {mentor.badge}
                           </Badge>
                           {mentor.matchScore !== undefined && mentor.matchBreakdown && (
                             <Popover>
                               <PopoverTrigger asChild>
-                                <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold cursor-help hover:bg-blue-50">
+                                <Badge variant="outline" className="border-blue-500 text-blue-700 font-semibold cursor-help hover:bg-blue-50 text-xs">
                                   {mentor.matchScore}% Match
                                   <Info className="w-3 h-3 ml-1" />
                                 </Badge>
@@ -514,7 +514,7 @@ export default function Home() {
                             </Popover>
                           )}
                           {mentor.preStudyBackground.city.toLowerCase() === selectedCity.toLowerCase() && (
-                            <Badge variant="outline" className="border-green-500 bg-green-50 text-green-700 font-semibold">
+                            <Badge variant="outline" className="border-green-500 bg-green-50 text-green-700 font-semibold text-xs">
                               <Check className="w-3 h-3 mr-1" />
                               Same City
                             </Badge>
@@ -523,20 +523,17 @@ export default function Home() {
                       </div>
 
                       {/* Current Role */}
-                      <div>
+                      <div className="min-h-[40px]">
                         <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                           {mentor.currentRole}
                         </p>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                        <p className="text-xs text-slate-600 dark:text-slate-400">
                           {mentor.currentCompany}
                         </p>
                       </div>
 
                       {/* Education - What they studied */}
-                      <div className="w-full bg-slate-50 dark:bg-slate-800 rounded-lg p-3 space-y-1">
-                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
-                          Studied
-                        </p>
+                      <div className="w-full bg-slate-50 dark:bg-slate-800 rounded-lg p-2.5 space-y-0.5 min-h-[88px]">
                         <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                           {mentor.postgradCourse.degree} in {mentor.postgradCourse.specialization}
                         </p>
@@ -549,11 +546,8 @@ export default function Home() {
                       </div>
 
                       {/* Pre-Study Background */}
-                      <div className="w-full bg-blue-50 dark:bg-blue-950 rounded-lg p-3 space-y-2">
-                        <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase">
-                          Before Studying
-                        </p>
-                        <div className="space-y-1 text-left">
+                      <div className="w-full bg-blue-50 dark:bg-blue-950 rounded-lg p-2.5 space-y-1.5 min-h-[132px]">
+                        <div className="space-y-0.5 text-left">
                           <div className="flex items-start gap-2">
                             <MapPin className="w-3 h-3 mt-0.5 flex-shrink-0 text-blue-600" />
                             <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -567,7 +561,7 @@ export default function Home() {
                             {mentor.preStudyBackground.yearsOfExperience} years experience
                           </p>
                         </div>
-                        <div className="flex flex-wrap gap-1 mt-2">
+                        <div className="flex flex-wrap gap-1 min-h-[44px]">
                           {mentor.preStudyBackground.skills.slice(0, 3).map((skill, idx) => (
                             <Badge key={idx} variant="outline" className="text-xs bg-white dark:bg-slate-900">
                               {skill}
@@ -577,7 +571,7 @@ export default function Home() {
                       </div>
 
                       {/* Languages Spoken */}
-                      <div className="flex flex-wrap gap-2 justify-center items-center">
+                      <div className="flex flex-wrap gap-1.5 justify-center items-center min-h-[28px]">
                         <p className="text-xs text-slate-500 dark:text-slate-400">Speaks:</p>
                         {mentor.languages.map((language, idx) => (
                           <Badge key={idx} variant="secondary" className="text-xs">
@@ -588,8 +582,9 @@ export default function Home() {
 
                       {/* Connect Button */}
                       <Button
-                        className="w-full mt-2"
+                        className="w-full mt-1"
                         variant="default"
+                        size="sm"
                         onClick={() => {
                           setSelectedMentor(mentor);
                           setIsEmailModalOpen(true);
