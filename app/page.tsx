@@ -41,6 +41,7 @@ export default function Home() {
   const [currentStudent, setCurrentStudent] = useState<Student | null>(null);
   const [selectedMentor, setSelectedMentor] = useState<Mentor | null>(null);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+  const [studentNotFoundError, setStudentNotFoundError] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Scroll to results when they appear
@@ -49,6 +50,44 @@ export default function Home() {
       resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [showResults]);
+
+  // Populate form with sample student data and trigger search
+  const populateFormFields = async (linkedinUrl: string, courseQuery: string, city: string) => {
+    // Populate form fields
+    setLinkedinUrl(linkedinUrl);
+    setSearchQuery(courseQuery);
+    setSelectedCity(city);
+
+    // Reset error state and hide previous results
+    setStudentNotFoundError(false);
+    setShowResults(false);
+
+    // Trigger search automatically
+    setIsLoading(true);
+    try {
+      const student = getStudentByLinkedIn(linkedinUrl);
+
+      if (!student) {
+        setStudentNotFoundError(true);
+        setIsLoading(false);
+        return;
+      }
+
+      setCurrentStudent(student);
+
+      const fetchedMentors = await fetchMentorsWithRealProfiles(
+        courseQuery,
+        linkedinUrl,
+        city
+      );
+      setMentors(fetchedMentors);
+      setShowResults(true);
+    } catch (error) {
+      console.error('Error fetching mentors:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   // Validation
   const isSearchQueryValid = searchQuery.trim().length >= 10;
@@ -71,30 +110,23 @@ export default function Home() {
       selectedCity,
     });
 
+    // Reset error state
+    setStudentNotFoundError(false);
+    setShowResults(false);
+
     // Fetch mentor results with real profiles using intelligent matching
     setIsLoading(true);
     try {
-      // Get or create student profile
-      const student = getStudentByLinkedIn(linkedinUrl) || {
-        id: 'temp',
-        linkedinUrl,
-        name: 'Student',
-        currentCity: selectedCity,
-        targetCourse: {
-          degree: 'MS',
-          specialization: searchQuery,
-          targetCountries: [],
-        },
-        background: {
-          undergradDegree: '',
-          undergradSpecialization: '',
-          currentRole: '',
-          industry: '',
-          yearsOfExperience: 0,
-          skills: [],
-          targetCareer: '',
-        },
-      };
+      // Try to get student profile
+      const student = getStudentByLinkedIn(linkedinUrl);
+
+      if (!student) {
+        // Show error if student not found
+        setStudentNotFoundError(true);
+        setIsLoading(false);
+        return;
+      }
+
       setCurrentStudent(student);
 
       const fetchedMentors = await fetchMentorsWithRealProfiles(
@@ -227,7 +259,7 @@ export default function Home() {
         {/* Footer Note */}
         {!showResults && (
           <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-            We'll match you with exactly 3 mentors who share your background
+            We'll match you with mentors who share your background
           </p>
         )}
 
@@ -239,6 +271,101 @@ export default function Home() {
               Finding your perfect mentor matches...
             </p>
           </div>
+        )}
+
+        {/* Student Not Found Error */}
+        {studentNotFoundError && !isLoading && (
+          <Card className="border-red-200 bg-red-50 dark:bg-red-950 dark:border-red-800">
+            <CardHeader>
+              <CardTitle className="text-red-800 dark:text-red-200 flex items-center gap-2">
+                <Info className="w-5 h-5" />
+                LinkedIn Profile Not Found
+              </CardTitle>
+              <CardDescription className="text-red-700 dark:text-red-300">
+                We couldn't find a student profile matching the LinkedIn URL you provided.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <p className="text-sm text-red-800 dark:text-red-200 mb-3">
+                  Please try one of these sample profiles to see how the matching works:
+                </p>
+                <div className="space-y-2">
+                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-red-200 dark:border-red-800">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Cyril Varghese - Software Engineer</p>
+                    <code className="text-xs text-blue-600 dark:text-blue-400 break-all block mb-1.5">
+                      https://www.linkedin.com/in/cyril-philip-varghese/
+                    </code>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+                      MS in Data Science
+                    </p>
+                    <Button
+                      size="sm"
+                      className="w-full"
+                      onClick={() => populateFormFields('https://www.linkedin.com/in/cyril-philip-varghese/', 'MS in Data Science', 'Bangalore')}
+                    >
+                      Use this Student data
+                    </Button>
+                  </div>
+                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-red-200 dark:border-red-800">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Aisha Khan - Data Analyst</p>
+                    <code className="text-xs text-blue-600 dark:text-blue-400 break-all block mb-1.5">
+                      https://www.linkedin.com/in/aisha-khan-analytics/
+                    </code>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+                      MS in Data Science
+                    </p>
+                    <Button
+                      size="sm"
+                      className="w-full"
+                      onClick={() => populateFormFields('https://www.linkedin.com/in/aisha-khan-analytics/', 'MS in Data Science', 'Mumbai')}
+                    >
+                      Use this Student data
+                    </Button>
+                  </div>
+                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-red-200 dark:border-red-800">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Meera Nair - UX Designer</p>
+                    <code className="text-xs text-blue-600 dark:text-blue-400 break-all block mb-1.5">
+                      https://www.linkedin.com/in/meera-design-student/
+                    </code>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+                      MDes in Product Design
+                    </p>
+                    <Button
+                      size="sm"
+                      className="w-full"
+                      onClick={() => populateFormFields('https://www.linkedin.com/in/meera-design-student/', 'MDes in Product Design', 'Bangalore')}
+                    >
+                      Use this Student data
+                    </Button>
+                  </div>
+                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-red-200 dark:border-red-800">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Aman Gupta - Full Stack Developer</p>
+                    <code className="text-xs text-blue-600 dark:text-blue-400 break-all block mb-1.5">
+                      https://www.linkedin.com/in/aman-fullstack-dev/
+                    </code>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+                      MS in Computer Science
+                    </p>
+                    <Button
+                      size="sm"
+                      className="w-full"
+                      onClick={() => populateFormFields('https://www.linkedin.com/in/aman-fullstack-dev/', 'MS in Computer Science', 'Bangalore')}
+                    >
+                      Use this Student data
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                className="w-full border-red-300 text-red-700 hover:bg-red-100 dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900"
+                onClick={() => setStudentNotFoundError(false)}
+              >
+                Try Again
+              </Button>
+            </CardContent>
+          </Card>
         )}
 
         {/* Mentor Cards */}
